@@ -1,0 +1,37 @@
+{
+  "browser": "159.0.8154.113",
+  "offline": true,
+  "rows": [
+    {
+      "name": "finite-detector.photonarium.json",
+      "count": 77,
+      "unit": "%",
+      "max_difference": 0
+    },
+    {
+      "name": "folded-polarimeter.photonarium.json",
+      "count": 181,
+      "unit": "mW",
+      "max_difference": 3.3306690738754696e-16
+    },
+    {
+      "name": "fringe-scanner.photonarium.json",
+      "count": 301,
+      "unit": "rel.",
+      "max_difference": 3.3306690738754696e-16
+    },
+    {
+      "name": "plate-ghosts.photonarium.json",
+      "count": 131,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "readout-noise.photonarium.json",
+      "count": 181,
+      "unit": "mW",
+      "max_difference": 0
+    }
+  ],
+  "total": 871
+}

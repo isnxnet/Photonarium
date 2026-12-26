@@ -1,0 +1,52 @@
+{
+  "name": "photonarium",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local, interactive three-dimensional optics workbench",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run manual && tsc --noEmit && vite build",
+    "manual": "tsx tools/manual.ts",
+    "examples": "tsx tools/examples.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "check": "npm run typecheck && npm test && npm run validate && npm run examples",
+    "package": "npm run validate && npm run build && node tools/package.mjs",
+    "benchmark": "tsx tools/physics-benchmark.ts --stress",
+    "profile": "node tools/profile.mjs --extended --headed",
+    "test:engines": "playwright test --config=playwright.engines.config.ts",
+    "test:edge": "playwright test --config=playwright.edge.config.ts",
+    "test:portable": "playwright test --config=playwright.portable.config.ts",
+    "test:portable:engines": "playwright test --config=playwright.portable-engines.config.ts",
+    "test:kit": "tsx tools/check-kit.ts",
+    "test:guides": "tsx tools/check-kit.ts --guides",
+    "validate": "tsx tools/validate.ts",
+    "format": "prettier --write src tests tools e2e *.ts",
+    "format:check": "prettier --check src tests tools e2e *.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.5",
+    "@fontsource-variable/geist-mono": "^5.2.5",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "~0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "~0.188.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "marked": "^18.4.4",
+    "prettier": "^3.10.3",
+    "temml": "^0.14.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.1"
+  }
+}

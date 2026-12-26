@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "title": "Folded Gaussian polarimeter",
+  "realism": {
+    "enabled": false,
+    "seed": 314159,
+    "position": 0.00005,
+    "tilt": 0.00017453292519943296,
+    "curvature": 0.001,
+    "mirrorLoss": 0.01,
+    "bulk": 0.1,
+    "background": 0.000002,
+    "noise": 0.000001,
+    "saturation": 0.01,
+    "bits": 12
+  },
+  "experiment": "",
+  "parts": [
+    {
+      "id": "polarimeter-0",
+      "kind": "gaussian",
+      "name": "Gaussian beam",
+      "position": [
+        -0.37,
+        -0.152,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "wavelength": 5.32e-7,
+        "waist": 0.0025,
+        "polarization": 0,
+        "power": 0.005
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "polarimeter-1",
+      "kind": "polarizer",
+      "name": "Linear polarizer",
+      "position": [
+        -0.145,
+        -0.152,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "diameter": 0.084,
+        "axis": 0.5235987755982988
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "polarimeter-2",
+      "kind": "mirror",
+      "name": "Plane mirror",
+      "position": [
+        0.11,
+        -0.152,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7853981633974483
+      ],
+      "material": "air",
+      "params": {
+        "diameter": 0.082,
+        "reflectivity": 0.84
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "polarimeter-3",
+      "kind": "filter",
+      "name": "Bandpass filter",
+      "position": [
+        0.11,
+        0.03,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "material": "air",
+      "params": {
+        "diameter": 0.084,
+        "wavelength": 5.32e-7,
+        "band": 4e-8,
+        "peak": 0.8
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "polarimeter-4",
+      "kind": "photodiode",
+      "name": "Photodiode",
+      "position": [
+        0.11,
+        0.23,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "material": "air",
+      "params": {
+        "diameter": 0.006
+      },
+      "enabled": true,
+      "locked": false
+    }
+  ],
+  "materials": [],
+  "bookmarks": [],
+  "analysis": {
+    "chart": "profile",
+    "detector": "polarimeter-4",
+    "sweep": {
+      "component": "polarimeter-1",
+      "key": "axis",
+      "start": 0,
+      "end": 180,
+      "step": 1,
+      "metric": "power",
+      "detector": "polarimeter-4"
+    }
+  },
+  "settings": {
+    "depth": 20,
+    "maxRays": 12000,
+    "minPower": 1e-10,
+    "ghosts": false,
+    "coherent": false,
+    "branches": 32,
+    "boardWidth": 1.2,
+    "boardDepth": 0.75,
+    "pitch": 0.025,
+    "grid": 0.005,
+    "snap": true,
+    "quality": "high",
+    "light": false,
+    "style": "beam",
+    "labels": false,
+    "axes": false,
+    "surfaces": false,
+    "extensions": false,
+    "density": 1,
+    "rail": false,
+    "railY": 0,
+    "wavefronts": true
+  }
+}

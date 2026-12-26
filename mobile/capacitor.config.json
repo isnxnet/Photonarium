@@ -1,0 +1,26 @@
+{
+  "appId": "app.photonarium.lab",
+  "appName": "Photonarium",
+  "webDir": "www",
+  "backgroundColor": "#101115",
+  "zoomEnabled": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "preferredContentMode": "recommended"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
+  }
+}

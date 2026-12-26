@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Photonarium</string>
+    <string name="title_activity_main">Photonarium</string>
+    <string name="package_name">app.photonarium.lab</string>
+    <string name="custom_url_scheme">app.photonarium.lab</string>
+</resources>

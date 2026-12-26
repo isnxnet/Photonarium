@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "title": "Ghosts in a parallel plate",
+  "realism": {
+    "enabled": false,
+    "seed": 314159,
+    "position": 0.00005,
+    "tilt": 0.00017453292519943296,
+    "curvature": 0.001,
+    "mirrorLoss": 0.01,
+    "bulk": 0.1,
+    "background": 0.000002,
+    "noise": 0.000001,
+    "saturation": 0.01,
+    "bits": 12
+  },
+  "experiment": "",
+  "parts": [
+    {
+      "id": "plate-0",
+      "kind": "laser",
+      "name": "Laser",
+      "position": [
+        -0.34,
+        -0.13,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0.4188790204786391
+      ],
+      "material": "air",
+      "params": {
+        "wavelength": 6.100000000000001e-7,
+        "polarization": 0,
+        "power": 0.005
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "plate-1",
+      "kind": "block",
+      "name": "Glass block",
+      "position": [
+        0,
+        0,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "sf11",
+      "params": {
+        "width": 0.212,
+        "height": 0.12,
+        "thickness": 0.09
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "plate-2",
+      "kind": "screen",
+      "name": "Projection screen",
+      "position": [
+        0.3,
+        0.128,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0.4188790204786391
+      ],
+      "material": "air",
+      "params": {
+        "width": 0.295,
+        "height": 0.17
+      },
+      "enabled": true,
+      "locked": false
+    }
+  ],
+  "materials": [],
+  "bookmarks": [],
+  "analysis": {
+    "chart": "spot",
+    "detector": "plate-2",
+    "sweep": {
+      "component": "plate-1",
+      "key": "testIndex",
+      "start": 1.35,
+      "end": 2,
+      "step": 0.005,
+      "metric": "center",
+      "detector": "plate-2"
+    }
+  },
+  "settings": {
+    "depth": 28,
+    "maxRays": 12000,
+    "minPower": 1e-10,
+    "ghosts": true,
+    "coherent": false,
+    "branches": 32,
+    "boardWidth": 1.2,
+    "boardDepth": 0.75,
+    "pitch": 0.025,
+    "grid": 0.005,
+    "snap": true,
+    "quality": "high",
+    "light": false,
+    "style": "rays",
+    "labels": false,
+    "axes": false,
+    "surfaces": false,
+    "extensions": false,
+    "density": 1,
+    "rail": false,
+    "railY": 0,
+    "wavefronts": false
+  }
+}

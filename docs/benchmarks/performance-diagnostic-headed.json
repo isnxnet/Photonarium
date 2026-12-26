@@ -1,0 +1,155 @@
+{
+  "browser": "159.0.8154.113",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i5-14600KF",
+  "mode": "headed",
+  "cpu_throttle": 1,
+  "quality": "high",
+  "load_ms": 1358,
+  "graphics": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x00002482) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "drawingBuffer": [
+    1365,
+    918
+  ],
+  "viewport": [
+    1440,
+    900
+  ],
+  "orbit": {
+    "frames": 131,
+    "distinct_input_values": 1,
+    "max_ms": 16.8,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "gl": {
+      "createVertexArray": 5
+    },
+    "overruns": [],
+    "actions": 131,
+    "elapsed_ms": 2188
+  },
+  "drag": {
+    "frames": 130,
+    "distinct_input_values": 28,
+    "max_ms": 17.1,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "gl": {
+      "createBuffer": 884,
+      "createVertexArray": 272,
+      "deleteBuffer": 884,
+      "deleteVertexArray": 272
+    },
+    "overruns": [],
+    "actions": 131,
+    "elapsed_ms": 2184
+  },
+  "final_x_mm": "-35",
+  "sweep_ms": 119,
+  "trials": 57,
+  "airy_edit": {
+    "frames": 55,
+    "distinct_input_values": 53,
+    "max_ms": 16.8,
+    "mean_ms": 16.66,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "gl": {
+      "createBuffer": 1210,
+      "createVertexArray": 495,
+      "createTexture": 55,
+      "deleteBuffer": 1210,
+      "deleteVertexArray": 495,
+      "deleteTexture": 55
+    },
+    "overruns": [],
+    "actions": 56,
+    "elapsed_ms": 927,
+    "wavelength": "575"
+  },
+  "gaussian_edit": {
+    "frames": 55,
+    "distinct_input_values": 53,
+    "max_ms": 16.8,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "gl": {
+      "createBuffer": 1100,
+      "createVertexArray": 495,
+      "createTexture": 55,
+      "deleteBuffer": 1100,
+      "deleteVertexArray": 495,
+      "deleteTexture": 55
+    },
+    "overruns": [],
+    "actions": 56,
+    "elapsed_ms": 927,
+    "wavelength": "575"
+  },
+  "slit_edit": {
+    "frames": 55,
+    "distinct_input_values": 53,
+    "max_ms": 16.8,
+    "mean_ms": 16.66,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "gl": {
+      "createBuffer": 1210,
+      "createVertexArray": 495,
+      "createTexture": 55,
+      "deleteBuffer": 1210,
+      "deleteVertexArray": 495,
+      "deleteTexture": 55
+    },
+    "overruns": [],
+    "actions": 56,
+    "elapsed_ms": 927,
+    "wavelength": "575"
+  },
+  "gallery": [
+    {
+      "guides": 31,
+      "resources": {
+        "Program": 16,
+        "Texture": 19,
+        "Buffer": 595,
+        "VertexArray": 289,
+        "Framebuffer": 46,
+        "Renderbuffer": 0,
+        "Shader": 0
+      }
+    },
+    {
+      "guides": 31,
+      "resources": {
+        "Program": 16,
+        "Texture": 19,
+        "Buffer": 595,
+        "VertexArray": 289,
+        "Framebuffer": 46,
+        "Renderbuffer": 0,
+        "Shader": 0
+      }
+    },
+    {
+      "guides": 31,
+      "resources": {
+        "Program": 16,
+        "Texture": 19,
+        "Buffer": 595,
+        "VertexArray": 289,
+        "Framebuffer": 46,
+        "Renderbuffer": 0,
+        "Shader": 0
+      }
+    }
+  ]
+}

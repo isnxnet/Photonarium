@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "title": "Fringe scanner",
+  "realism": {
+    "enabled": false,
+    "seed": 314159,
+    "position": 0.00005,
+    "tilt": 0.00017453292519943296,
+    "curvature": 0.001,
+    "mirrorLoss": 0.01,
+    "bulk": 0.1,
+    "background": 0.000002,
+    "noise": 0.000001,
+    "saturation": 0.01,
+    "bits": 12
+  },
+  "experiment": "",
+  "parts": [
+    {
+      "id": "young-1",
+      "kind": "laser",
+      "name": "Laser",
+      "position": [
+        -0.317,
+        0,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "wavelength": 5.32e-7,
+        "polarization": 0,
+        "power": 0.005
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "young-2",
+      "kind": "double",
+      "name": "Double slit",
+      "position": [
+        -0.09,
+        0,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "slitWidth": 0.000009,
+        "spacing": 0.00007999999999999999
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "young-3",
+      "kind": "screen",
+      "name": "Scanning screen",
+      "position": [
+        0.37,
+        0,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "width": 0.006,
+        "height": 0.012
+      },
+      "enabled": true,
+      "locked": false
+    }
+  ],
+  "materials": [],
+  "bookmarks": [],
+  "analysis": {
+    "detector": "young-3",
+    "chart": "profile",
+    "sweep": {
+      "component": "young-3",
+      "key": "pos1",
+      "start": -15,
+      "end": 15,
+      "step": 0.1,
+      "metric": "sensor",
+      "detector": "young-3"
+    }
+  },
+  "settings": {
+    "depth": 20,
+    "maxRays": 12000,
+    "minPower": 1e-10,
+    "ghosts": false,
+    "coherent": false,
+    "branches": 32,
+    "boardWidth": 1.2,
+    "boardDepth": 0.75,
+    "pitch": 0.025,
+    "grid": 0.005,
+    "snap": true,
+    "quality": "high",
+    "light": false,
+    "style": "beam",
+    "labels": false,
+    "axes": false,
+    "surfaces": false,
+    "extensions": false,
+    "density": 1,
+    "rail": false,
+    "railY": 0,
+    "wavefronts": false
+  }
+}

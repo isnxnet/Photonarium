@@ -1,0 +1,50 @@
+PHOTONARIUM  0.1.0
+Interactive 3D optical laboratory
+
+Extract this folder. Open Photonarium.html in a desktop browser with
+WebGL 2 enabled. The lab works offline with no installation or account.
+
+First light
+  Hover over the spectrum to follow a wavelength through the prism.
+  Click a wavelength to hold it. Press Escape to release it.
+  Change the glass in the inspector. Use Ctrl+Z to undo.
+
+Find a focus
+  Choose Experiments > Lens Focusing. Hide the guide and look in the
+  lens inspector for Move detector to focus. Compare the fitted spot
+  with the full detector view. Change the beam diameter and repeat.
+
+Bring your own setup
+  Use the Photonarium menu at top left to create an empty bench.
+  Drag parts onto the board. Press ? for keyboard and mouse controls.
+  Save creates a named copy in this browser. For a portable copy,
+  choose Export > Setup JSON. Browser storage can change if you move
+  the HTML file or use a different profile.
+
+Explore the examples
+  Choose Photonarium menu > Import JSON and open a setup in examples.
+  Switch to Analysis and run its sweep. Try On bench for a specific trial.
+
+  fringe-scanner          Scan a screen across double-slit fringes.
+  folded-polarimeter      Compare polarization and detector losses.
+  plate-ghosts            Follow secondary reflections in a tilted plate.
+  readout-noise           Compare a quantized meter with optical power.
+  finite-detector         Compare sampled power with a 39.10% area overlap.
+
+  See examples/sampling.csv for five density settings on the prism,
+  physical focusing lens and finite detector. Try the same settings in
+  Lab settings > Sampling density.
+
+Compare a measurement
+  Open guide-sweeps.csv as UTF-8 data. Filter the experiment column by
+  guide title to find the readings from its original sweep. The reference
+  column is blank where the lab offers no theoretical overlay. Reopen the
+  guide and choose Analysis > Run sweep to reproduce the data.
+
+Photonarium Manual.html includes the controls, worked examples, mathematical
+models, reference sources and numerical checks. The same manual is available
+from the Photonarium menu. verification.json contains the comparison results.
+
+The light shafts are visual aids. Read the instrumentation for quantities
+and check the model assumptions before interpreting a measurement.
+This version is intended for teaching and exploration.

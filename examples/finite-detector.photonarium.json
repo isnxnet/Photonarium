@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "title": "Finite detector sampling",
+  "realism": {
+    "enabled": false,
+    "seed": 314159,
+    "position": 0.00005,
+    "tilt": 0.00017453292519943296,
+    "curvature": 0.001,
+    "mirrorLoss": 0.01,
+    "bulk": 0.1,
+    "background": 0.000002,
+    "noise": 0.000001,
+    "saturation": 0.01,
+    "bits": 12
+  },
+  "experiment": "",
+  "parts": [
+    {
+      "id": "uniform-pupil",
+      "kind": "bundle",
+      "name": "Collimated bundle",
+      "position": [
+        -0.2,
+        0,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "wavelength": 5.32e-7,
+        "diameter": 0.05,
+        "samples": 401,
+        "power": 0.005
+      },
+      "enabled": true,
+      "locked": false
+    },
+    {
+      "id": "offset-detector",
+      "kind": "power",
+      "name": "Optical power meter",
+      "position": [
+        0.2,
+        0.025,
+        0.13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "params": {
+        "diameter": 0.05
+      },
+      "enabled": true,
+      "locked": false
+    }
+  ],
+  "materials": [],
+  "bookmarks": [],
+  "analysis": {
+    "chart": "spot",
+    "detector": "offset-detector",
+    "sweep": {
+      "component": "uniform-pupil",
+      "key": "samples",
+      "start": 21,
+      "end": 401,
+      "step": 5,
+      "metric": "transmission",
+      "detector": "offset-detector"
+    }
+  },
+  "settings": {
+    "depth": 20,
+    "maxRays": 12000,
+    "minPower": 1e-10,
+    "ghosts": false,
+    "coherent": false,
+    "branches": 32,
+    "boardWidth": 1.2,
+    "boardDepth": 0.75,
+    "pitch": 0.025,
+    "grid": 0.005,
+    "snap": true,
+    "quality": "high",
+    "light": false,
+    "style": "envelope",
+    "labels": false,
+    "axes": false,
+    "surfaces": false,
+    "extensions": false,
+    "density": 1,
+    "rail": false,
+    "railY": 0,
+    "wavefronts": false
+  }
+}

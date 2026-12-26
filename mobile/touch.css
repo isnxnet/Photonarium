@@ -1,0 +1,239 @@
+body {
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-touch-callout: none;
+}
+.app {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+.part-tile {
+  touch-action: pan-y;
+}
+.resize,
+.webgl,
+.slider {
+  touch-action: none;
+}
+.resize {
+  height: 14px;
+}
+.icon-btn,
+.tool-strip .icon-btn {
+  min-height: 32px;
+  min-width: 32px;
+}
+.panel-head .icon-btn,
+.toolbar button,
+.part-tile,
+.section-title {
+  touch-action: manipulation;
+}
+.number-box,
+.select {
+  min-height: 32px;
+}
+input[type='number'],
+input[type='text'],
+select {
+  font-size: 16px;
+}
+.measure-head,
+.experiment-tabs,
+.dialog-actions {
+  overflow-x: auto;
+}
+.measure-head > *,
+.experiment-tabs > * {
+  flex-shrink: 0;
+}
+.experiment-row {
+  white-space: normal;
+}
+.popover {
+  max-height: calc(100dvh - 30px);
+  overflow: auto;
+}
+@container (max-width:560px) {
+  .open-inspector {
+    top: 61px;
+    right: 10px;
+  }
+  .open-inspector + .compass {
+    right: 54px;
+    top: 54px;
+  }
+  .vp-top-left {
+    top: 61px;
+  }
+  .tool-strip {
+    top: 7px;
+  }
+  .vp-bottom-right .icon-btn:first-child {
+    display: inline-flex;
+  }
+  .measurement-body .stats {
+    display: flex;
+    width: 98px;
+    padding-left: 6px;
+    justify-content: space-around;
+    gap: 2px;
+  }
+  .stats span,
+  .stats strong {
+    font-size: 10px;
+  }
+}
+@media (max-width: 960px) {
+  .analysis .stats {
+    display: flex;
+  }
+  .library,
+  .inspector {
+    max-width: 85vw;
+  }
+  .help-content,
+  .dialog-content,
+  .dialog-actions {
+    padding: 12px;
+  }
+  .experiment-row {
+    gap: 8px;
+  }
+  .experiment-row .thumb {
+    width: 45px;
+  }
+  .experiment-row .accent {
+    display: block;
+    margin-left: 0;
+  }
+  .status .input-help {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .toolbar {
+    gap: 3px;
+    padding: 0 5px;
+  }
+  .top-actions > button[aria-label*='Undo'],
+  .top-actions > button[aria-label*='Redo'] {
+    display: inline-flex;
+  }
+  .top-actions .bar-save {
+    display: none;
+  }
+  .top-left {
+    min-width: 0;
+  }
+  .project-title {
+    max-width: 100%;
+  }
+  .mode-picker button {
+    padding: 0 6px;
+    min-height: 32px;
+  }
+  .status {
+    gap: 5px;
+    overflow-x: auto;
+  }
+  .status > * {
+    flex-shrink: 0;
+  }
+  .analysis {
+    flex-direction: column;
+    overflow: auto;
+  }
+  .sweep-form {
+    width: 100%;
+  }
+  .analysis-main {
+    min-height: 660px;
+  }
+  .analysis .stats {
+    padding-left: 5px;
+    width: 95px;
+  }
+  .analysis .stats strong {
+    font-size: 12px;
+  }
+  .analysis .panel-head button {
+    gap: 3px;
+  }
+  .analysis .panel-head {
+    gap: 6px;
+  }
+  .analysis-chart {
+    padding: 4px;
+  }
+  .results-head {
+    flex-wrap: wrap;
+  }
+  .dialog-actions {
+    flex-wrap: wrap;
+  }
+  .experiment-tabs {
+    padding: 8px;
+  }
+  dialog {
+    width: 96vw;
+    max-width: 96vw;
+  }
+  .dialog-inner {
+    max-height: calc(100dvh - 100px);
+  }
+  .experiment-tabs button {
+    font-size: 11px;
+  }
+  .toast {
+    max-width: 94vw;
+    white-space: normal;
+  }
+}
+@media (max-width: 400px) {
+  .top-actions {
+    gap: 0;
+  }
+  .top-actions .icon-btn {
+    min-width: 28px;
+    width: 28px;
+  }
+  .toolbar .project-title span {
+    display: none;
+  }
+  .toolbar .project-title {
+    padding: 0 2px;
+  }
+}
+@media (max-height: 500px) {
+  .status {
+    display: none;
+  }
+  .analysis-main {
+    overflow: auto;
+  }
+  .sweep-plot,
+  .analysis-chart {
+    flex: none;
+    min-height: 210px;
+  }
+  .sweep-log {
+    flex: none;
+    min-height: 220px;
+  }
+  .measurements:not(.collapsed) {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 3;
+  }
+  .workspace .center {
+    position: relative;
+  }
+  .tool-strip {
+    top: 4px;
+  }
+  .vp-bottom-left,
+  .vp-bottom-right {
+    bottom: 5px;
+  }
+}

@@ -1,0 +1,166 @@
+name: Photonarium packages
+on:
+  workflow_dispatch:
+    inputs:
+      signing:
+        description: Optional protected signing target
+        type: choice
+        default: none
+        options: [none, ios-test, ios-store, android, mac, mas, windows]
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+env:
+  BUILD_NUMBER: ${{ github.run_number }}
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm ci
+      - run: npm run check
+      - run: npm run package
+      - run: npm run test:portable
+      - run: npm run test:guides
+      - run: |
+          Copy-Item artifacts/guide-sweeps.csv docs/benchmarks/
+          ./tools/kit.ps1
+          Expand-Archive release/Photonarium-*.zip artifacts/kit
+      - run: npm run test:kit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Web-and-offline-kit
+          path: |
+            release/
+            dist/
+            artifacts/*verification.json
+  desktop:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, target: win, cpu: x64}
+          - {os: macos-26, target: mac, cpu: arm64}
+          - {os: macos-26-intel, target: mac, cpu: x64}
+          - {os: ubuntu-24.04, target: linux, cpu: x64}
+    runs-on: ${{ matrix.os }}
+    environment: ${{ ((inputs.signing == 'mac' && matrix.target == 'mac') || (inputs.signing == 'windows' && matrix.target == 'win')) && 'signing' || 'testing' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v4
+        with: {name: Web-and-offline-kit}
+      - run: npm ci --prefix desktop
+      - run: node desktop/stage.mjs
+      - if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm fakeroot libarchive-tools
+      - run: npm --prefix desktop run bundle -- --${{ matrix.target }} --${{ matrix.cpu }}
+        env:
+          STORE_IDENTITY: ${{ vars.STORE_IDENTITY }}
+          STORE_DISPLAY: ${{ vars.STORE_DISPLAY }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          WIN_CSC_LINK: ${{ inputs.signing == 'windows' && matrix.target == 'win' && secrets.WIN_PFX || '' }}
+          WIN_CSC_KEY_PASSWORD: ${{ inputs.signing == 'windows' && matrix.target == 'win' && secrets.WIN_PASSWORD || '' }}
+          CSC_LINK: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.MAC_P12 || '' }}
+          CSC_KEY_PASSWORD: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.MAC_PASSWORD || '' }}
+          APPLE_ID: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.APPLE_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}-${{ matrix.cpu }}
+          if-no-files-found: error
+          path: |
+            packages/desktop/*.exe
+            packages/desktop/*.appx
+            packages/desktop/*.dmg
+            packages/desktop/*.zip
+            packages/desktop/*.deb
+            packages/desktop/*.AppImage
+  android:
+    needs: validate
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.signing == 'android' && 'signing' || 'testing' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm ci && npm ci --prefix mobile && node mobile/build.mjs
+      - run: cd mobile && npx cap sync android
+      - run: |
+          if [[ "$SIGN" == android ]]; then
+            test -n "$KEY"
+            export UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks"
+            echo "$KEY" | base64 --decode > "$UPLOAD_KEYSTORE"
+          fi
+          cd mobile/android
+          bash gradlew assembleDebug bundleRelease
+        env:
+          SIGN: ${{ inputs.signing }}
+          KEY: ${{ secrets.UPLOAD_KEY }}
+          UPLOAD_ALIAS: ${{ secrets.UPLOAD_ALIAS }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android
+          if-no-files-found: error
+          path: |
+            mobile/android/app/build/outputs/apk/debug/*.apk
+            mobile/android/app/build/outputs/bundle/release/*.aab
+  apple-mobile:
+    needs: validate
+    runs-on: macos-26
+    environment: ${{ startsWith(inputs.signing,'ios-') && 'signing' || 'testing' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm ci && npm ci --prefix mobile && node mobile/build.mjs
+      - run: cd mobile && npx cap sync ios
+      - run: bash distribution/apple.sh
+        env:
+          SIGN: ${{ inputs.signing }}
+          TEAM: ${{ vars.APPLE_TEAM_ID }}
+          P12: ${{ secrets.IOS_P12 }}
+          PASSWORD: ${{ secrets.IOS_PASSWORD }}
+          PROFILE: ${{ inputs.signing == 'ios-test' && secrets.IOS_ADHOC || secrets.IOS_STORE }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iPadOS-iOS
+          path: packages/apple/
+          if-no-files-found: error
+  mas:
+    needs: validate
+    if: inputs.signing == 'mas'
+    runs-on: macos-26
+    environment: signing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v4
+        with: {name: Web-and-offline-kit}
+      - run: npm ci --prefix desktop && node desktop/stage.mjs
+      - run: |
+          export MAS_PROFILE="$RUNNER_TEMP/app.provisionprofile"
+          echo "$PROFILE" | base64 -D > "$MAS_PROFILE"
+          npm --prefix desktop run bundle -- --mac mas --universal
+        env:
+          PROFILE: ${{ secrets.MAS_PROFILE }}
+          CSC_LINK: ${{ secrets.MAS_P12 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAS_PASSWORD }}
+          CSC_INSTALLER_LINK: ${{ secrets.INSTALLER_P12 }}
+          CSC_INSTALLER_KEY_PASSWORD: ${{ secrets.INSTALLER_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mac-App-Store
+          path: packages/desktop/**/*.pkg
+          if-no-files-found: error

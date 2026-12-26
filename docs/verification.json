@@ -1,0 +1,389 @@
+[
+  {
+    "name": "Plane reflection at 60°",
+    "unit": "°",
+    "value": 60.00000000000001,
+    "reference": 60,
+    "error": 7.105427357601002e-15,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Elevation after a 45° vertical fold",
+    "unit": "°",
+    "value": 89.99999999999999,
+    "reference": 90,
+    "error": 1.4210854715202004e-14,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Raised beam, two reflections",
+    "unit": "mm",
+    "value": 939.9999999999999,
+    "reference": 940,
+    "error": 1.1368683772161603e-13,
+    "tolerance": 1e-9,
+    "pass": true
+  },
+  {
+    "name": "Snell, air to n = 1.5 at 30°",
+    "unit": "°",
+    "value": 19.47122063449069,
+    "reference": 19.471220634491,
+    "error": 3.090860900556436e-13,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Critical angle, 1.5 to air",
+    "unit": "°",
+    "value": 41.810314895778596,
+    "reference": 41.810314895779,
+    "error": 4.050093593832571e-13,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Fresnel reflectance at normal incidence",
+    "unit": "fraction",
+    "value": 0.04000000000000001,
+    "reference": 0.04,
+    "error": 6.938893903907228e-18,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Fresnel transmission at 45°",
+    "unit": "fraction",
+    "value": 0.9497600889877641,
+    "reference": 0.949760088987764,
+    "error": 1.1102230246251565e-16,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Absorbing slab, primary transmission",
+    "unit": "fraction",
+    "value": 0.7697850268366283,
+    "reference": 0.7697850268366283,
+    "error": 0,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Optical path across 60 mm slab",
+    "unit": "mm",
+    "value": 630,
+    "reference": 630,
+    "error": 0,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Thin lens, s = 320 mm and f = 160 mm",
+    "unit": "mm",
+    "value": 320.00000000000006,
+    "reference": 320,
+    "error": 5.684341886080802e-14,
+    "tolerance": 1e-8,
+    "pass": true
+  },
+  {
+    "name": "Signed transverse magnification",
+    "unit": "×",
+    "value": -0.9999999999999999,
+    "reference": -1,
+    "error": 1.1102230246251565e-16,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Concave mirror, 1 mm marginal height",
+    "unit": "mm",
+    "value": 199.9993749970703,
+    "reference": 200,
+    "error": 0.0006250029296950288,
+    "tolerance": 0.001,
+    "pass": true
+  },
+  {
+    "name": "Physical lens, focal plane from three detector positions",
+    "unit": "mm",
+    "value": 226.2177286765941,
+    "reference": 226.21772867659413,
+    "error": 2.842170943040401e-14,
+    "tolerance": 1e-8,
+    "pass": true
+  },
+  {
+    "name": "RMS radius from pairwise distances at focus",
+    "unit": "µm",
+    "value": 188.30988568292068,
+    "reference": 188.30988568292068,
+    "error": 0,
+    "tolerance": 1e-7,
+    "pass": true
+  },
+  {
+    "name": "Keplerian telescope slope ratio",
+    "unit": "×",
+    "value": -3,
+    "reference": -3,
+    "error": 0,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Galilean telescope slope ratio",
+    "unit": "×",
+    "value": 3,
+    "reference": 3,
+    "error": 0,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Two-stage microscope magnification",
+    "unit": "×",
+    "value": 4.9122807017543835,
+    "reference": 4.912280701754385,
+    "error": 1.7763568394002505e-15,
+    "tolerance": 1e-9,
+    "pass": true
+  },
+  {
+    "name": "Double slit first peak spacing at 532 nm",
+    "unit": "mm",
+    "value": 3.0461434329836083,
+    "reference": 3.059,
+    "error": 0.012856567016391818,
+    "tolerance": 0.08,
+    "pass": true
+  },
+  {
+    "name": "Single slit first zero at 532 nm",
+    "unit": "mm",
+    "value": 15.304285354777416,
+    "reference": 15.295000000000003,
+    "error": 0.00928535477741299,
+    "tolerance": 0.04,
+    "pass": true
+  },
+  {
+    "name": "Airy first minimum at 532 nm",
+    "unit": "mm",
+    "value": 6.633884567276815,
+    "reference": 6.632835906643022,
+    "error": 0.0010486606337929416,
+    "tolerance": 0.02,
+    "pass": true
+  },
+  {
+    "name": "Grating first order at 532 nm",
+    "unit": "mm",
+    "value": 12.221621689926895,
+    "reference": 12.236,
+    "error": 0.014378310073105638,
+    "tolerance": 0.2,
+    "pass": true
+  },
+  {
+    "name": "Bessel J₁(20)",
+    "unit": "1",
+    "value": 0.06683312417580962,
+    "reference": 0.06683312417585005,
+    "error": 4.042599588416351e-14,
+    "tolerance": 1e-10,
+    "pass": true
+  },
+  {
+    "name": "Fresnel C(3)",
+    "unit": "1",
+    "value": 0.6057217746371811,
+    "reference": 0.6057207892976856,
+    "error": 9.853394955516848e-7,
+    "tolerance": 0.000003,
+    "pass": true
+  },
+  {
+    "name": "Fresnel S(6)",
+    "unit": "1",
+    "value": 0.4469607612369303,
+    "reference": 0.4469607612369303,
+    "error": 0,
+    "tolerance": 0.000003,
+    "pass": true
+  },
+  {
+    "name": "Circular MTF at half cutoff",
+    "unit": "1",
+    "value": 0.39100221895577075,
+    "reference": 0.3910022189557706,
+    "error": 1.6653345369377348e-16,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Gaussian radius at one Rayleigh length",
+    "unit": "µm",
+    "value": 84.8528137423857,
+    "reference": 84.8528137423857,
+    "error": 0,
+    "tolerance": 1e-9,
+    "pass": true
+  },
+  {
+    "name": "Gaussian power in a ±σ square",
+    "unit": "fraction",
+    "value": 0.4660649426743922,
+    "reference": 0.4660649426743922,
+    "error": 0,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Refocused 200 µm waist radius",
+    "unit": "µm",
+    "value": 169.34085944977667,
+    "reference": 169.34085944977667,
+    "error": 0,
+    "tolerance": 1e-9,
+    "pass": true
+  },
+  {
+    "name": "Maximum Malus residual, 181 angles",
+    "unit": "fraction",
+    "value": 5.551115123125783e-16,
+    "reference": 0,
+    "error": 5.551115123125783e-16,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Maximum Michelson residual, 101 positions",
+    "unit": "fraction",
+    "value": 1.340633326574192e-9,
+    "reference": 0,
+    "error": 1.340633326574192e-9,
+    "tolerance": 5e-9,
+    "pass": true
+  },
+  {
+    "name": "N-BK7 index at 587.56 nm",
+    "unit": "1",
+    "value": 1.5168001097398938,
+    "reference": 1.5168,
+    "error": 1.0973989383877836e-7,
+    "tolerance": 0.000005,
+    "pass": true
+  },
+  {
+    "name": "N-SF11 index at 587.56 nm",
+    "unit": "1",
+    "value": 1.7847202174912626,
+    "reference": 1.78472,
+    "error": 2.174912625552139e-7,
+    "tolerance": 0.000006,
+    "pass": true
+  },
+  {
+    "name": "N-SF11 Abbe number",
+    "unit": "1",
+    "value": 25.67954760100289,
+    "reference": 25.68,
+    "error": 0.00045239899710836085,
+    "tolerance": 0.01,
+    "pass": true
+  },
+  {
+    "name": "Fused silica at 632.8 nm",
+    "unit": "1",
+    "value": 1.4570179296326728,
+    "reference": 1.45702,
+    "error": 0.0000020703673271338374,
+    "tolerance": 0.00001,
+    "pass": true
+  },
+  {
+    "name": "Water at 589 nm",
+    "unit": "1",
+    "value": 1.3333583993071045,
+    "reference": 1.333,
+    "error": 0.00035839930710457324,
+    "tolerance": 0.001,
+    "pass": true
+  },
+  {
+    "name": "PMMA at 589 nm",
+    "unit": "1",
+    "value": 1.4905504458520547,
+    "reference": 1.491,
+    "error": 0.00044955414794545234,
+    "tolerance": 0.001,
+    "pass": true
+  },
+  {
+    "name": "Doublet F–C separation, paraxial design goal",
+    "unit": "µm",
+    "value": 0.09288277935670664,
+    "reference": 0,
+    "error": 0.09288277935670664,
+    "tolerance": 1,
+    "pass": true
+  },
+  {
+    "name": "Doublet F–C separation, 2 mm beam",
+    "unit": "µm",
+    "value": 0.4675197276260423,
+    "reference": 0,
+    "error": 0.4675197276260423,
+    "tolerance": 1,
+    "pass": true
+  },
+  {
+    "name": "Doublet focus at 587.56 nm, 2 mm beam",
+    "unit": "mm",
+    "value": 181.4306112115219,
+    "reference": 181.45037345712984,
+    "error": 0.019762245607950035,
+    "tolerance": 0.025,
+    "pass": true
+  },
+  {
+    "name": "Peak double-slit scan residual, 61 positions",
+    "unit": "relative",
+    "value": 1.6653345369377348e-15,
+    "reference": 0,
+    "error": 1.6653345369377348e-15,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Folded Gaussian, analyzer and filter",
+    "unit": "fraction",
+    "value": 0.16794746990089882,
+    "reference": 0.16794746990089873,
+    "error": 8.326672684688674e-17,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Maximum power balance residual, 62 runs",
+    "unit": "W",
+    "value": 2.6020852139652106e-17,
+    "reference": 0,
+    "error": 2.6020852139652106e-17,
+    "tolerance": 1e-12,
+    "pass": true
+  },
+  {
+    "name": "Largest change in detected power after JSON restoration",
+    "unit": "W",
+    "value": 0,
+    "reference": 0,
+    "error": 0,
+    "tolerance": 0,
+    "pass": true
+  }
+]

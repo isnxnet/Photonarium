@@ -1,0 +1,52 @@
+const env = process.env
+module.exports = {
+  appId: 'app.photonarium.lab',
+  productName: 'Photonarium',
+  directories: { output: '../packages/desktop', buildResources: 'assets' },
+  files: ['main.cjs', 'lab/**/*'],
+  asar: true,
+  npmRebuild: false,
+  artifactName: 'Photonarium-${version}-${os}-${arch}.${ext}',
+  win: {
+    target: ['nsis', 'portable', 'appx'],
+    icon: 'assets/icon.png',
+    forceCodeSigning: !!env.WIN_CSC_LINK,
+  },
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowToChangeInstallationDirectory: true,
+    artifactName: 'Photonarium-${version}-Setup-${arch}.exe',
+  },
+  portable: { artifactName: 'Photonarium-${version}-Portable-${arch}.exe' },
+  appx: {
+    identityName: env.STORE_IDENTITY || 'Photonarium.Lab',
+    publisher: env.STORE_PUBLISHER || 'CN=Photonarium',
+    publisherDisplayName: env.STORE_DISPLAY || 'Photonarium',
+    applicationId: 'Photonarium',
+    backgroundColor: '#101115',
+  },
+  mac: {
+    target: ['dmg', 'zip'],
+    category: 'public.app-category.education',
+    icon: 'assets/icon.png',
+    identity: env.CSC_LINK ? undefined : '-',
+    hardenedRuntime: !!env.CSC_LINK,
+    notarize: !!env.APPLE_ID,
+    entitlements: 'mac.plist',
+    entitlementsInherit: 'mac.plist',
+  },
+  mas: {
+    entitlements: 'mas.plist',
+    entitlementsInherit: 'inherit.plist',
+    provisioningProfile: env.MAS_PROFILE,
+    hardenedRuntime: false,
+  },
+  linux: {
+    target: ['AppImage', 'deb'],
+    icon: 'assets/icon.png',
+    category: 'Education',
+    maintainer: env.DEB_MAINTAINER || 'Photonarium <isnxnet@users.noreply.github.com>',
+    executableName: 'photonarium',
+  },
+}

@@ -1,0 +1,193 @@
+{
+  "browser": "159.0.8154.113",
+  "offline": true,
+  "rows": [
+    {
+      "name": "dispersion",
+      "count": 57,
+      "unit": "mW",
+      "max_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "reflection",
+      "count": 81,
+      "unit": "°",
+      "max_difference": 7.105427357601002e-15
+    },
+    {
+      "name": "snell",
+      "count": 85,
+      "unit": "mm",
+      "max_difference": 3.907985046680551e-14
+    },
+    {
+      "name": "tir",
+      "count": 126,
+      "unit": "mW",
+      "max_difference": 0
+    },
+    {
+      "name": "imaging",
+      "count": 49,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "diverging",
+      "count": 67,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "mirror-focus",
+      "count": 101,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "focus",
+      "count": 55,
+      "unit": "mm",
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "name": "splitting",
+      "count": 51,
+      "unit": "mW",
+      "max_difference": 0
+    },
+    {
+      "name": "young",
+      "count": 63,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "slit",
+      "count": 63,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "grating",
+      "count": 63,
+      "unit": "mm",
+      "max_difference": 1.4210854715202004e-14
+    },
+    {
+      "name": "airy",
+      "count": 63,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "near",
+      "count": 63,
+      "unit": "rel.",
+      "max_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "malus",
+      "count": 91,
+      "unit": "mW",
+      "max_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "retardance",
+      "count": 91,
+      "unit": "mW",
+      "max_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "gaussian",
+      "count": 64,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "photodiode",
+      "count": 91,
+      "unit": "mW",
+      "max_difference": 0
+    },
+    {
+      "name": "michelson",
+      "count": 401,
+      "unit": "mW",
+      "max_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "kepler",
+      "count": 81,
+      "unit": "°",
+      "max_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "galileo",
+      "count": 81,
+      "unit": "°",
+      "max_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "expander",
+      "count": 81,
+      "unit": "°",
+      "max_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "collimation",
+      "count": 101,
+      "unit": "°",
+      "max_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "microscope",
+      "count": 41,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "spectrometer",
+      "count": 57,
+      "unit": "mW",
+      "max_difference": 0
+    },
+    {
+      "name": "camera",
+      "count": 91,
+      "unit": "mm",
+      "max_difference": 1.3322676295501878e-15
+    },
+    {
+      "name": "profiling",
+      "count": 96,
+      "unit": "mm",
+      "max_difference": 1.4210854715202004e-14
+    },
+    {
+      "name": "beam-waist",
+      "count": 141,
+      "unit": "mm",
+      "max_difference": 0
+    },
+    {
+      "name": "color-focus",
+      "count": 81,
+      "unit": "mm",
+      "max_difference": 8.526512829121202e-14
+    },
+    {
+      "name": "steering",
+      "count": 81,
+      "unit": "mm",
+      "max_difference": 2.2026824808563106e-13
+    },
+    {
+      "name": "achromat",
+      "count": 141,
+      "unit": "mm",
+      "max_difference": 1.1368683772161603e-13
+    }
+  ],
+  "total": 2798
+}

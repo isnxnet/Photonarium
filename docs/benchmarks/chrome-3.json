@@ -1,0 +1,79 @@
+{
+  "browser": "159.0.8154.113",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i5-14600KF",
+  "mode": "headed",
+  "cpu_throttle": 1,
+  "quality": "high",
+  "load_ms": 1316,
+  "graphics": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x00002482) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "drawingBuffer": [
+    1365,
+    918
+  ],
+  "viewport": [
+    1440,
+    900
+  ],
+  "orbit": {
+    "frames": 130,
+    "distinct_input_values": 1,
+    "max_ms": 16.8,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "actions": 131,
+    "elapsed_ms": 2176
+  },
+  "drag": {
+    "frames": 130,
+    "distinct_input_values": 28,
+    "max_ms": 16.8,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "actions": 131,
+    "elapsed_ms": 2178
+  },
+  "final_x_mm": "-35",
+  "sweep_ms": 120,
+  "trials": 57,
+  "airy_edit": {
+    "frames": 55,
+    "distinct_input_values": 53,
+    "max_ms": 16.8,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "actions": 56,
+    "elapsed_ms": 927,
+    "wavelength": "575"
+  },
+  "gaussian_edit": {
+    "frames": 55,
+    "distinct_input_values": 53,
+    "max_ms": 16.8,
+    "mean_ms": 16.66,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "actions": 56,
+    "elapsed_ms": 932,
+    "wavelength": "575"
+  },
+  "slit_edit": {
+    "frames": 55,
+    "distinct_input_values": 53,
+    "max_ms": 16.8,
+    "mean_ms": 16.67,
+    "median_ms": 16.7,
+    "p95_ms": 16.8,
+    "long_tasks": [],
+    "actions": 56,
+    "elapsed_ms": 933,
+    "wavelength": "575"
+  }
+}

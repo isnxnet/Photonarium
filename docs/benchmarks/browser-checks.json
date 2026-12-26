@@ -1,0 +1,981 @@
+{
+  "platform": "Windows",
+  "runner": "Playwright 1.66.1",
+  "viewport": [
+    1440,
+    900
+  ],
+  "workers": 1,
+  "retries": 0,
+  "passed": 176,
+  "runs": [
+    {
+      "browser": "Google Chrome",
+      "version": "159.0.8154.113",
+      "mode": "local HTTP",
+      "passed": 22,
+      "failed": 0,
+      "duration": "46.6s",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "2.6s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "1.6s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "1.9s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "1.8s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "2.3s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "1.3s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "2.1s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "2.1s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "1.7s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "1.4s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "1.4s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "1.4s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "1.6s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "2.5s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "1.6s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "1.5s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "3.1s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "5.8s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "1.6s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "1.6s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "2.2s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "1.5s"
+        }
+      ]
+    },
+    {
+      "browser": "Microsoft Edge",
+      "version": "159.0.4402.78",
+      "mode": "local HTTP",
+      "passed": 22,
+      "failed": 0,
+      "duration": "46.1s",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "2.5s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "1.6s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "2.1s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "1.8s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "2.4s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "1.3s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "2.0s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "2.1s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "1.7s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "1.4s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "1.3s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "1.4s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "1.6s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "2.5s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "1.5s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "1.5s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "3.0s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "5.8s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "1.5s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "1.6s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "2.2s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "1.4s"
+        }
+      ]
+    },
+    {
+      "browser": "Firefox",
+      "version": "162.0.1 (Playwright revision 1589)",
+      "mode": "local HTTP",
+      "passed": 22,
+      "failed": 0,
+      "duration": "1.4m",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "4.1s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "2.9s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "3.5s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "3.5s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "4.1s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "2.4s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "3.1s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "3.9s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "2.9s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "3.3s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "2.5s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "2.6s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "3.2s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "4.1s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "2.6s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "2.3s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "4.5s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "13.9s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "3.2s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "3.3s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "4.5s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "2.3s"
+        }
+      ]
+    },
+    {
+      "browser": "WebKit",
+      "version": "27.2 (Playwright revision 2413)",
+      "mode": "local HTTP",
+      "passed": 22,
+      "failed": 0,
+      "duration": "2.3m",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "5.8s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "6.0s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "5.6s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "6.0s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "6.6s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "4.7s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "6.3s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "5.9s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "5.1s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "5.5s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "4.6s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "4.9s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "5.6s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "6.7s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "5.1s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "5.0s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "7.3s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "15.4s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "5.0s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "5.4s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "6.3s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "4.8s"
+        }
+      ]
+    },
+    {
+      "browser": "Google Chrome",
+      "version": "159.0.8154.113",
+      "mode": "standalone, offline",
+      "passed": 22,
+      "failed": 0,
+      "duration": "46.3s",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "2.6s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "1.7s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "2.0s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "1.9s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "2.4s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "1.4s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "1.9s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "2.1s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "1.7s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "1.6s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "1.3s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "1.5s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "1.7s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "2.7s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "1.6s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "1.5s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "2.8s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "5.9s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "1.6s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "1.7s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "2.3s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "1.6s"
+        }
+      ]
+    },
+    {
+      "browser": "Microsoft Edge",
+      "version": "159.0.4402.78",
+      "mode": "standalone, offline",
+      "passed": 22,
+      "failed": 0,
+      "duration": "45.9s",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "2.6s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "1.7s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "2.1s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "1.8s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "2.4s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "1.3s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "1.9s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "2.2s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "1.6s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "1.4s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "1.3s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "1.4s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "1.6s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "2.6s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "1.6s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "1.5s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "2.9s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "5.9s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "1.5s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "1.6s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "2.3s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "1.5s"
+        }
+      ]
+    },
+    {
+      "browser": "Firefox",
+      "version": "162.0.1 (Playwright revision 1589)",
+      "mode": "standalone, offline",
+      "passed": 22,
+      "failed": 0,
+      "duration": "1.4m",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "4.0s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "3.0s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "3.5s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "3.5s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "3.9s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "2.4s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "2.8s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "3.8s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "2.7s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "3.2s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "2.3s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "2.5s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "3.2s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "4.1s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "2.7s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "2.3s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "4.3s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "14.4s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "3.3s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "3.4s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "4.5s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "2.4s"
+        }
+      ]
+    },
+    {
+      "browser": "WebKit",
+      "version": "27.2 (Playwright revision 2413)",
+      "mode": "standalone, offline",
+      "passed": 22,
+      "failed": 0,
+      "duration": "2.3m",
+      "final_x_mm": 50,
+      "checks": [
+        {
+          "check": 1,
+          "name": "real WebGL scene, ray changes, controls, undo, DnD, duplication and recovery",
+          "duration": "5.2s"
+        },
+        {
+          "check": 2,
+          "name": "camera presets, overlay picking, orbit, tools and scene selection",
+          "duration": "5.7s"
+        },
+        {
+          "check": 3,
+          "name": "named saves, new bench and portable experiment and measurement files",
+          "duration": "5.8s"
+        },
+        {
+          "check": 4,
+          "name": "experiment guides, live inspector, ray log, pause, settings and toggles",
+          "duration": "6.4s"
+        },
+        {
+          "check": 5,
+          "name": "sweep worker, comparison, theory and detector-plane measurements",
+          "duration": "6.4s"
+        },
+        {
+          "check": 6,
+          "name": "dragging transform gizmo handles performs real out-of-plane translation and rotation",
+          "duration": "4.5s"
+        },
+        {
+          "check": 7,
+          "name": "spectrum and aberration probes isolate real traced rays by pointer and keyboard",
+          "duration": "5.7s"
+        },
+        {
+          "check": 8,
+          "name": "quality plots, Gaussian measurements and properly qualified exports",
+          "duration": "6.0s"
+        },
+        {
+          "check": 9,
+          "name": "three-dimensional steering, elevation sweep, replay on the bench and undo",
+          "duration": "5.2s"
+        },
+        {
+          "check": 10,
+          "name": "custom materials, reproducible realism, recovery and safe failure on invalid JSON",
+          "duration": "5.3s"
+        },
+        {
+          "check": 11,
+          "name": "sweep intervals validate trial limits, cancel long runs, and allow rerunning",
+          "duration": "4.5s"
+        },
+        {
+          "check": 12,
+          "name": "surface contours and normal labels use measured angles and persist across reloads",
+          "duration": "5.0s"
+        },
+        {
+          "check": 13,
+          "name": "automatically placed doublet follows an elevated beam through all four surfaces",
+          "duration": "5.6s"
+        },
+        {
+          "check": 14,
+          "name": "beam rendering styles and camera bookmarks leave experimental readings intact",
+          "duration": "6.8s"
+        },
+        {
+          "check": 15,
+          "name": "detector cursor reads spatial samples, selects spots and exports ray ancestry",
+          "duration": "5.1s"
+        },
+        {
+          "check": 16,
+          "name": "laboratory manual works offline with internal navigation, equations, results and standalone download",
+          "duration": "4.9s"
+        },
+        {
+          "check": 17,
+          "name": "importable examples, off-axis fringe scan and matched doublet sweep produce the expected readings",
+          "duration": "7.3s"
+        },
+        {
+          "check": 18,
+          "name": "every guide loads from the browser library with live valid data and editable hardware",
+          "duration": "17.2s"
+        },
+        {
+          "check": 19,
+          "name": "pointer preview supports cancel, snapped height and direct vertical dragging in elevation view",
+          "duration": "5.0s"
+        },
+        {
+          "check": 20,
+          "name": "best-focus marker and detector placement follow the measured rays and undo in one step",
+          "duration": "5.6s"
+        },
+        {
+          "check": 21,
+          "name": "fitting an off-axis spot keeps the detector coordinates, selected ray and PNG scale",
+          "duration": "6.4s"
+        },
+        {
+          "check": 22,
+          "name": "wavelength slider updates the Airy minimum, groups one drag and supports the keyboard",
+          "duration": "4.8s"
+        }
+      ]
+    }
+  ]
+}

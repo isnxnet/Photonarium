@@ -1,0 +1,21 @@
+{
+  "name": "photonarium",
+  "productName": "Photonarium",
+  "version": "0.1.0",
+  "description": "Interactive three-dimensional optical laboratory",
+  "author": "Photonarium",
+  "homepage": "https://github.com/isnxnet/Photonarium",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "bundle": "electron-builder --config builder.cjs --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "sharp": "0.34.5",
+    "pngjs": "7.0.0"
+  }
+}
