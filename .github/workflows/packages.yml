@@ -2,6 +2,10 @@ name: Photonarium packages
 on:
   workflow_dispatch:
     inputs:
+      mac_only:
+        description: Test both Mac packages with the committed offline lab (signing none)
+        type: boolean
+        default: false
       validation_only:
         description: Run Windows validation without native packaging
         type: boolean
@@ -19,11 +23,12 @@ env:
   BUILD_NUMBER: ${{ github.run_number }}
 jobs:
   validate:
+    if: inputs.mac_only != true
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: {node-version: 24, cache: npm}
       - run: npm ci
       - run: npm run check
@@ -35,7 +40,7 @@ jobs:
           ./tools/kit.ps1
           Expand-Archive release/Photonarium-*.zip artifacts/kit
       - run: npm run test:kit
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: validation-diagnostics
@@ -44,7 +49,7 @@ jobs:
             test-results/
             artifacts/*.png
             artifacts/*verification.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Web-and-offline-kit
           path: |
@@ -59,16 +64,14 @@ jobs:
       matrix:
         include:
           - {os: windows-latest, target: win, cpu: x64}
-          - {os: macos-26, target: mac, cpu: arm64}
-          - {os: macos-26-intel, target: mac, cpu: x64}
           - {os: ubuntu-24.04, target: linux, cpu: x64}
     runs-on: ${{ matrix.os }}
-    environment: ${{ ((inputs.signing == 'mac' && matrix.target == 'mac') || (inputs.signing == 'windows' && matrix.target == 'win')) && 'signing' || 'testing' }}
+    environment: ${{ (inputs.signing == 'windows' && matrix.target == 'win') && 'signing' || 'testing' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: {node-version: 24, cache: npm, cache-dependency-path: desktop/package-lock.json}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: {name: Web-and-offline-kit}
       - run: npm ci --prefix desktop
       - run: node desktop/stage.mjs
@@ -81,12 +84,7 @@ jobs:
           STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
           WIN_CSC_LINK: ${{ inputs.signing == 'windows' && matrix.target == 'win' && secrets.WIN_PFX || '' }}
           WIN_CSC_KEY_PASSWORD: ${{ inputs.signing == 'windows' && matrix.target == 'win' && secrets.WIN_PASSWORD || '' }}
-          CSC_LINK: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.MAC_P12 || '' }}
-          CSC_KEY_PASSWORD: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.MAC_PASSWORD || '' }}
-          APPLE_ID: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.APPLE_ID || '' }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ inputs.signing == 'mac' && matrix.target == 'mac' && secrets.APPLE_PASSWORD || '' }}
-          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.target }}-${{ matrix.cpu }}
           if-no-files-found: error
@@ -97,21 +95,85 @@ jobs:
             packages/desktop/*.zip
             packages/desktop/*.deb
             packages/desktop/*.AppImage
+  mac:
+    needs: validate
+    if: >-
+      !cancelled() && inputs.validation_only != true &&
+      (needs.validate.result == 'success' ||
+       (inputs.mac_only && inputs.signing == 'none' && needs.validate.result == 'skipped'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-26, cpu: arm64}
+          - {os: macos-26-intel, cpu: x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    environment: ${{ inputs.signing == 'mac' && 'signing' || 'testing' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 24, cache: npm, cache-dependency-path: desktop/package-lock.json}
+      - uses: actions/download-artifact@v7
+        if: inputs.mac_only != true
+        with: {name: Web-and-offline-kit}
+      - run: npm ci --prefix desktop
+      - run: node desktop/stage.mjs
+      # electron-builder treats an empty CSC_LINK as a certificate path.
+      - name: Package ad hoc without certificate variables
+        if: inputs.signing != 'mac'
+        run: npm --prefix desktop run bundle -- --mac --${{ matrix.cpu }}
+      - name: Sign and notarize Developer ID build
+        if: inputs.signing == 'mac'
+        run: |
+          : "${CSC_LINK:?}" "${APPLE_ID:?}" "${APPLE_APP_SPECIFIC_PASSWORD:?}" "${APPLE_TEAM_ID:?}"
+          npm --prefix desktop run bundle -- --mac --${{ matrix.cpu }}
+        env:
+          CSC_LINK: ${{ secrets.MAC_P12 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      - name: Verify disk image, ZIP signature and architecture
+        run: |
+          hdiutil verify packages/desktop/*.dmg
+          ditto -x -k packages/desktop/*.zip "$RUNNER_TEMP/unpacked"
+          app="$RUNNER_TEMP/unpacked/Photonarium.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -verify_arch ${{ matrix.cpu == 'x64' && 'x86_64' || 'arm64' }} "$app/Contents/MacOS/Photonarium"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: mac-${{ matrix.cpu }}
+          if-no-files-found: error
+          path: |
+            packages/desktop/*.dmg
+            packages/desktop/*.zip
+      - name: Exercise extracted test application
+        if: inputs.signing != 'mac'
+        run: |
+          npm ci
+          node desktop/smoke.mjs "$RUNNER_TEMP/unpacked/Photonarium.app/Contents/MacOS/Photonarium"
+      - uses: actions/upload-artifact@v6
+        if: always() && inputs.signing != 'mac'
+        with:
+          name: smoke-mac-${{ matrix.cpu }}
+          path: artifacts/smoke.*
+          if-no-files-found: ignore
   android:
     needs: validate
     if: inputs.validation_only != true
     runs-on: ubuntu-24.04
     environment: ${{ inputs.signing == 'android' && 'signing' || 'testing' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: |
             package-lock.json
             mobile/package-lock.json
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: 21}
       - run: npm ci && npm ci --prefix mobile && node mobile/build.mjs
       - run: cd mobile && npx cap sync android
@@ -129,7 +191,7 @@ jobs:
           UPLOAD_ALIAS: ${{ secrets.UPLOAD_ALIAS }}
           UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
           UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Android
           if-no-files-found: error
@@ -142,8 +204,8 @@ jobs:
     runs-on: macos-26
     environment: ${{ startsWith(inputs.signing,'ios-') && 'signing' || 'testing' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -159,7 +221,7 @@ jobs:
           P12: ${{ secrets.IOS_P12 }}
           PASSWORD: ${{ secrets.IOS_PASSWORD }}
           PROFILE: ${{ inputs.signing == 'ios-test' && secrets.IOS_ADHOC || secrets.IOS_STORE }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: iPadOS-iOS
           path: packages/apple/
@@ -170,10 +232,10 @@ jobs:
     runs-on: macos-26
     environment: signing
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: {node-version: 24}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with: {name: Web-and-offline-kit}
       - run: npm ci --prefix desktop && node desktop/stage.mjs
       - run: |
@@ -186,7 +248,7 @@ jobs:
           CSC_KEY_PASSWORD: ${{ secrets.MAS_PASSWORD }}
           CSC_INSTALLER_LINK: ${{ secrets.INSTALLER_P12 }}
           CSC_INSTALLER_KEY_PASSWORD: ${{ secrets.INSTALLER_PASSWORD }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Mac-App-Store
           path: packages/desktop/**/*.pkg
