@@ -3,21 +3,15 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
-const expect = base.configure({ timeout: 60000 })
-const software = process.argv.includes('--software-gl')
-const output = software ? 'artifacts/smoke.software' : 'artifacts/smoke'
+const expect = base.configure({ timeout: 30000 })
 await mkdir('artifacts', { recursive: true })
 const profile = await mkdtemp(resolve('artifacts/smoke-profile-'))
-const report = { platform: process.platform, arch: process.arch, software, passed: false, errors: [] }
+const report = { platform: process.platform, arch: process.arch, passed: false, errors: [] }
 let app, page
 try {
   app = await electron.launch({
     executablePath: resolve(process.argv[2]),
-    // Opt-in for isolated offline tests on GPU-less runners only.
-    args: [
-      '--user-data-dir=' + profile,
-      ...(software ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : []),
-    ],
+    args: ['--user-data-dir=' + profile],
     timeout: 60000,
   })
   page = await app.firstWindow({ timeout: 60000 })
@@ -26,13 +20,6 @@ try {
   await app.context().setOffline(true)
   await page.reload()
   await expect(page.locator('.stats')).toContainText('3.34 mW')
-  report.gpu = await app.evaluate(({ app }) => app.getGPUFeatureStatus())
-  await expect(page.locator('.compass, .webgl-error').first()).toBeVisible()
-  if (await page.locator('.webgl-error').isVisible()) {
-    report.startupError = await page.locator('.webgl-error').innerText()
-    report.contextUnavailable = await page.evaluate(() => !document.createElement('canvas').getContext('webgl2'))
-    throw Error(report.startupError)
-  }
   await expect(page.locator('.compass')).toBeVisible()
   report.renderer = await page.locator('.webgl').evaluate((canvas) => {
     const gl = canvas.getContext('webgl2')
@@ -55,7 +42,7 @@ try {
   throw error
 } finally {
   console.log(report)
-  await writeFile(output + '.json', JSON.stringify(report, null, 2))
-  await page?.screenshot({ path: output + '.png', timeout: 10000 }).catch(console.warn)
+  await writeFile('artifacts/smoke.json', JSON.stringify(report, null, 2))
+  await page?.screenshot({ path: 'artifacts/smoke.png', timeout: 10000 }).catch(console.warn)
   await app?.close()
 }
