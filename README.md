@@ -1,5 +1,7 @@
 # Photonarium
 
+[Development roadmap and platform verification](phase.md)
+
 [Native packages and build instructions](distribution/README.md) · [GitHub Actions](https://github.com/isnxnet/Photonarium/actions/workflows/packages.yml) · [Privacy](distribution/PRIVACY.md)
 
 A local 3D laboratory for building optical experiments, tracing light through finite surfaces and testing predictions against simulated instruments. The opening bench disperses a synthetic white source through N-SF11 glass. Pick a wavelength in the spectrum to trace its path, then change the glass and see where it goes.

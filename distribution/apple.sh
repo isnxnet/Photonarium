@@ -7,6 +7,10 @@ args=(-project App.xcodeproj -scheme App -configuration Release -destination gen
 if [[ "$SIGN" != ios-* ]]; then
   xcodebuild "${args[@]}" CODE_SIGNING_ALLOWED=NO archive
   ditto -ck --keepParent "$RUNNER_TEMP/Lab.xcarchive" "$out/Unsigned-archive.zip"
+  xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/Sim" \
+    CURRENT_PROJECT_VERSION="$BUILD_NUMBER" CODE_SIGNING_ALLOWED=NO build
+  ditto -ck --keepParent "$RUNNER_TEMP/Sim/Build/Products/Release-iphonesimulator/App.app" "$out/Simulator.zip"
   exit
 fi
 : "${TEAM:?}" "${PROFILE:?}" "${P12:?}" "${PASSWORD:?}"

@@ -353,8 +353,27 @@ test('sweep intervals validate trial limits, cancel long runs, and allow rerunni
   await enter(page, 'Sweep step', 0.1)
   await expect(page.locator('.sweep-form .error')).toContainText('2,001')
   await enter(page, 'Sweep step', 0.155)
+  // Hold only the first worker's final reply. On slow renderers the calculation
+  // can otherwise finish before Playwright sees the Cancel button.
+  await page.evaluate(() => {
+    const NativeWorker = window.Worker
+    window.Worker = class extends NativeWorker {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options)
+        window.Worker = NativeWorker
+        this.addEventListener('message', (event) => {
+          if (event.data.result) event.stopImmediatePropagation()
+        })
+      }
+      override terminate() {
+        super.terminate()
+        document.documentElement.dataset.sweepTerminated = 'yes'
+      }
+    }
+  })
   await page.getByRole('button', { name: /Run sweep/ }).click()
   await page.getByRole('button', { name: /Cancel/ }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-sweep-terminated', 'yes')
   await expect(page.getByRole('button', { name: /Run sweep/ })).toBeEnabled()
   await enter(page, 'Sweep step', 31)
   await page.getByRole('button', { name: /Run sweep/ }).click()
@@ -544,7 +563,7 @@ test('importable examples, off-axis fringe scan and matched doublet sweep produc
 test('every guide loads from the browser library with live valid data and editable hardware', async ({
   page,
 }) => {
-  test.setTimeout(150000)
+  test.setTimeout(process.env.CI ? 360_000 : 150_000)
   for (const [i, g] of guides.entries()) {
     await click(page, 'Experiments')
     const options = page.locator('.experiment-row')

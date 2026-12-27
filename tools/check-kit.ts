@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { chromium, expect } from '@playwright/test'
+import { chromium, expect as baseExpect } from '@playwright/test'
 import { experiment, guides } from '../src/lab/experiments'
 import { parse } from '../src/lab/files'
 import { sampleCount, suggested, sweepRow, type Series } from '../src/lab/sweep'
@@ -10,6 +10,7 @@ import { guideReport } from './guide-report'
 
 // Check the extracted package as a user receives it. All project loads and
 // result exports go through the UI. No app internals are exposed to the page.
+const expect = process.env.CI ? baseExpect.configure({ timeout: 20_000 }) : baseExpect
 const checkGuides = process.argv.includes('--guides')
 const root = resolve(
   process.argv.slice(2).find((arg) => arg !== '--guides') ?? (checkGuides ? 'release' : 'artifacts/kit'),

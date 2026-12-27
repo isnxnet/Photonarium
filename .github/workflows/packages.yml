@@ -2,6 +2,10 @@ name: Photonarium packages
 on:
   workflow_dispatch:
     inputs:
+      validation_only:
+        description: Run Windows validation without native packaging
+        type: boolean
+        default: false
       signing:
         description: Optional protected signing target
         type: choice
@@ -16,10 +20,11 @@ env:
 jobs:
   validate:
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 24}
+        with: {node-version: 24, cache: npm}
       - run: npm ci
       - run: npm run check
       - run: npm run package
@@ -31,6 +36,15 @@ jobs:
           Expand-Archive release/Photonarium-*.zip artifacts/kit
       - run: npm run test:kit
       - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: validation-diagnostics
+          retention-days: 7
+          path: |
+            test-results/
+            artifacts/*.png
+            artifacts/*verification.json
+      - uses: actions/upload-artifact@v4
         with:
           name: Web-and-offline-kit
           path: |
@@ -39,6 +53,7 @@ jobs:
             artifacts/*verification.json
   desktop:
     needs: validate
+    if: inputs.validation_only != true
     strategy:
       fail-fast: false
       matrix:
@@ -52,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 24}
+        with: {node-version: 24, cache: npm, cache-dependency-path: desktop/package-lock.json}
       - uses: actions/download-artifact@v4
         with: {name: Web-and-offline-kit}
       - run: npm ci --prefix desktop
@@ -84,12 +99,18 @@ jobs:
             packages/desktop/*.AppImage
   android:
     needs: validate
+    if: inputs.validation_only != true
     runs-on: ubuntu-24.04
     environment: ${{ inputs.signing == 'android' && 'signing' || 'testing' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 24}
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
       - run: npm ci && npm ci --prefix mobile && node mobile/build.mjs
@@ -117,12 +138,18 @@ jobs:
             mobile/android/app/build/outputs/bundle/release/*.aab
   apple-mobile:
     needs: validate
+    if: inputs.validation_only != true
     runs-on: macos-26
     environment: ${{ startsWith(inputs.signing,'ios-') && 'signing' || 'testing' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 24}
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
       - run: npm ci && npm ci --prefix mobile && node mobile/build.mjs
       - run: cd mobile && npx cap sync ios
       - run: bash distribution/apple.sh
@@ -139,7 +166,7 @@ jobs:
           if-no-files-found: error
   mas:
     needs: validate
-    if: inputs.signing == 'mas'
+    if: inputs.validation_only != true && inputs.signing == 'mas'
     runs-on: macos-26
     environment: signing
     steps:
