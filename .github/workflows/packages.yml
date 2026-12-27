@@ -10,6 +10,10 @@ on:
         description: Test both Mac packages with the committed offline lab (signing none)
         type: boolean
         default: false
+      intel_only:
+        description: Test only Intel Mac with the committed offline lab (signing none)
+        type: boolean
+        default: false
       validation_only:
         description: Run Windows validation without native packaging
         type: boolean
@@ -27,13 +31,16 @@ env:
   BUILD_NUMBER: ${{ github.run_number }}
 jobs:
   validate:
-    if: inputs.mac_only != true || inputs.signing != 'none' || inputs.validation_only || inputs.simulator_smoke
+    if: >-
+      (inputs.mac_only != true && inputs.intel_only != true) ||
+      (inputs.mac_only && inputs.intel_only) ||
+      inputs.signing != 'none' || inputs.validation_only || inputs.simulator_smoke
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
       - name: Reject incompatible dispatch options
         if: >-
-          inputs.mac_only ||
+          inputs.mac_only || inputs.intel_only ||
           (inputs.validation_only && (inputs.simulator_smoke || inputs.signing != 'none')) ||
           (inputs.simulator_smoke && startsWith(inputs.signing, 'ios-'))
         run: throw 'Use one check mode at a time. Mac-only and validation-only require signing none. Simulator checks require the unsigned Apple mobile build.'
@@ -110,14 +117,12 @@ jobs:
     if: >-
       !cancelled() && inputs.validation_only != true &&
       (needs.validate.result == 'success' ||
-       (inputs.mac_only && inputs.signing == 'none' && needs.validate.result == 'skipped'))
+       ((inputs.mac_only || inputs.intel_only) && inputs.signing == 'none' && needs.validate.result == 'skipped'))
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {os: macos-26, cpu: arm64}
-          - {os: macos-26-intel, cpu: x64}
-    runs-on: ${{ matrix.os }}
+        cpu: ${{ fromJSON(inputs.intel_only && '["x64"]' || '["arm64","x64"]') }}
+    runs-on: ${{ matrix.cpu == 'x64' && 'macos-26-intel' || 'macos-26' }}
     timeout-minutes: 20
     environment: ${{ inputs.signing == 'mac' && 'signing' || 'testing' }}
     steps:
@@ -164,7 +169,14 @@ jobs:
         if: inputs.signing != 'mac'
         run: |
           npm ci
-          node desktop/smoke.mjs "$RUNNER_TEMP/unpacked/Photonarium.app/Contents/MacOS/Photonarium"
+          exe="$RUNNER_TEMP/unpacked/Photonarium.app/Contents/MacOS/Photonarium"
+          if ! node desktop/smoke.mjs "$exe"; then
+            # Never retry a broken bench or a failed assertion with software GL.
+            test "${{ matrix.cpu }}" = x64
+            node -e "if (require('./artifacts/smoke.json').contextUnavailable !== true) process.exit(1)"
+            echo "::warning::Intel VM lacks WebGL2. Testing with SwiftShader in an isolated profile."
+            node desktop/smoke.mjs "$exe" --software-gl
+          fi
       - uses: actions/upload-artifact@v6
         if: always() && inputs.signing != 'mac'
         with:
